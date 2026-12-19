@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat&display=swap");
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #000000;
+}
+
+:root {
+    --cor-principal: #151515;
+    --cor-azul: #e90202;
+    --cor-scrol: #888;
+    --cor-buttom: #fff4f4;
+    --cor-item : #1a1a1a;
+}
+
+:root.light-theme {
+    --cor-principal: #d4d4d4;
+    --cor-azul: #e90202;
+    --cor-scrol: #aaa;
+    --cor-buttom: #000000;
+    --cor-item: #c5c4c4;
+}
+
+label.checkbox-label {
+    border: 1px solid var(--cor-buttom);
+}
+
+.checkbox {
+    opacity: 0;
+    position: absolute;
+}
+  
+.checkbox-label {
+    background-color: var(--cor-principal);
+    width: 50px;    
+    margin-left: 270px;
+    height: 26px;
+    border-radius: 50px;
+    position: relative;
+    padding: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+  
+.fa-moon {color: #020202;}
+  
+.fa-sun {color: #ffffff;}
+  
+.checkbox-label .ball {
+    background-color: #fff;
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+}
+  
+.checkbox:checked + .checkbox-label .ball {
+    transform: translateX(24px);
+}
+
+
+#root {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: -360px;
+    width: 370px;
+    height: 610px;
+    border-radius: 4px;
+    padding: 20px;
+    background: var(--cor-principal);
+    transition: all 0.2s;
+}
+
+button#add , button#remove , button#startSale{
+    font-size: 0.8em;
+    height: 10px;
+    border: 1px solid var(--cor-buttom);
+}
+
+
+p{
+    color: var(--cor-buttom);
+}
+
+li {
+    color: var(--cor-buttom);
+}
+
+
+#root h1 {
+    color: var(--cor-azul);
+    font-size: 1rem;
+    font-family: "Poppins";
+    font-weight: 500;
+    line-height: 28px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+#root p {
+    font-family: "Roboto";
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+#root .container-itens {
+    display: grid;
+    grid-template-columns: repeat(2, 9em);
+    gap: 20px;
+    margin-bottom: 20px;
+    min-height: 420px;
+    max-height: 420px;
+    border-radius: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-scrol) transparent;
+}
+
+#root .container-itens::-webkit-scrollbar {
+    width: 1px;
+}
+
+#root .container-itens::-webkit-scrollbar-thumb {
+    background-color: var(--cor-scrol);
+    border-radius: 5px;
+}
+
+#root .section-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.section-buttons button {
+    color: var(--cor-buttom);
+    padding: 5px;
+    width: 100%;
+}
+
+
+/* CSS */
+button {
+  background-color: var(--cor-principal);
+ 
+  border-radius: 4px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Farfetch Basis","Helvetica Neue",Arial,sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+  max-width: none;
+  min-height: 44px;
+  min-width: 10px;
+  outline: none;
+  overflow: hidden;
+  padding: 9px 20px 8px;
+  position: relative;
+  text-align: center;
+  text-transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: 100%;
+}
+
+button:hover,
+button:focus {
+  opacity: .75;
+}
+
+
+
+
+.item {
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+    height: 200px;
+    border-radius: 2px;
+    /* border: 0.5px solid rgba(195, 197, 204, 0.10); */
+    background: var(--cor-item);
+    padding: 10px;
+    transition: 0.5ms;
+}
+
+.item:hover{
+    border: 1px solid var(--cor-azul);
+}
+
+.select-button.active{
+    border: 1px solid var(--cor-azul);
+}
+
+.item h3 {
+    color: var(--cor-principal);
+    font-family: "Poppins";
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.select-button {
+    font-family: "Poppins";
+    font-size: 8px;
+    color: var(--cor-buttom);
+    /* margin-top: 10px; */
+    border-radius: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.container-img {
+    max-width: 75px;
+    height: 90px;
+    align-self: center;
+}
+
+.item img {
+    display: inline-block;
+    width: 177px;
+    margin-top: -29px;
+    margin-left: -53px;
+}
+
+.infos-item {
+    list-style: none;
+    /* font-weight: 500; */
+    letter-spacing: 0px;
+    margin-top: 40px;
+    margin-left: 11px;
+    font-family: sans-serif;
+    text-transform: capitalize;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.infos-item li>span {
+    color: var(--cor-azul);
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.item button {
+ 
+    background: var(--cor-principal);
+}
